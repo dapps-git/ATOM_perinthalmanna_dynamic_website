@@ -34,6 +34,13 @@ export async function getPublishedResults(params = {}) {
   return res.json();
 }
 
+export async function getPublishedGallery(params = {}) {
+  const query = new URLSearchParams({ ...params, publishedOnly: 'true' }).toString();
+  const res = await fetch(`${API_BASE}/gallery?${query}`, { next: { revalidate: 60 } });
+  if (!res.ok) throw new Error('Failed to fetch gallery');
+  return res.json();
+}
+
 // Enquiry / Contact Form submission (public — no auth needed)
 export async function submitEnquiry(data) {
   const res = await fetch(`${API_BASE}/enquiries`, {

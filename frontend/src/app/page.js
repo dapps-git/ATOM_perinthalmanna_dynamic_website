@@ -6,6 +6,7 @@ import ResultsSection from '../components/ResultsSection';
 import CoursesSection from '../components/CoursesSection';
 import BlogSection from '../components/BlogSection';
 import NewsSection from '../components/NewsSection';
+import GallerySection from '../components/GallerySection';
 import LocationCtaSection from '../components/LocationCtaSection';
 import Footer from '../components/Footer';
 
@@ -21,6 +22,7 @@ export default function Home() {
         <CoursesSection />
         <BlogSection />
         <NewsSection />
+        <GallerySection />
         <LocationCtaSection />
       </main>
       <Footer />

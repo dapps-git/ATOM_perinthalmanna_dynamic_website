@@ -136,6 +136,29 @@ export const deleteResult = (id) =>
     method: 'DELETE',
   });
 
+// Gallery
+export const fetchGallery = (params = {}) => {
+  const query = new URLSearchParams(params).toString();
+  return request(`/gallery${query ? `?${query}` : ''}`);
+};
+
+export const uploadGalleryPhotos = (formData) =>
+  request('/gallery', {
+    method: 'POST',
+    body: formData,
+  });
+
+export const updateGalleryPhoto = (id, formData) =>
+  request(`/gallery/${id}`, {
+    method: 'PUT',
+    body: formData,
+  });
+
+export const deleteGalleryPhoto = (id) =>
+  request(`/gallery/${id}`, {
+    method: 'DELETE',
+  });
+
 // Enquiries
 export const fetchEnquiries = () => request('/enquiries');
 

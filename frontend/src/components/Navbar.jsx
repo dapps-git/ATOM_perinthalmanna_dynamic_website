@@ -14,6 +14,7 @@ export default function Navbar() {
     { name: 'About Us', href: '/about' },
     { name: 'Courses', href: '/courses' },
     { name: 'Results', href: '/results' },
+    { name: 'Gallery', href: '/gallery' },
     { name: 'Blogs', href: '/blogs' },
     { name: 'News', href: '/news' },
     { name: 'Contact', href: '/contact' },
@@ -23,15 +24,20 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 sm:h-24">
-          {/* Logo with tagline */}
-          <Link href="/" className="flex items-center gap-3 sm:gap-4 group">
-            <img
-              src="/logo.png"
-              alt="Atom Logo"
-              className="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
-            />
-            <span className="hidden sm:inline-block text-xs sm:text-sm font-light tracking-wide text-gray-700 border-l border-gray-200 pl-3 sm:pl-4">
-              Inspiration of Science
+          {/* Logo with Perinthalmanna below & tagline straight next to it */}
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-4 group">
+            <div className="flex flex-col items-start">
+              <img
+                src="/logo.png"
+                alt="Atom Logo"
+                className="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              />
+              <span className="text-[9px] sm:text-[10px] font-medium tracking-wider text-gray-500 uppercase leading-none mt-0.5">
+                Perinthalmanna
+              </span>
+            </div>
+            <span className="text-[11px] sm:text-sm font-light tracking-wide text-gray-700 border-l border-gray-200 pl-2.5 sm:pl-4 whitespace-nowrap">
+              Institute of Science
             </span>
           </Link>
 
@@ -86,7 +92,7 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="sm:hidden bg-white border-b border-gray-200 px-5 pt-3 pb-6 space-y-3 animate-fade-in shadow-xl">
           <div className="py-1">
-            <span className="text-xs font-light text-gray-500">Inspiration of Science • Perinthalmanna</span>
+            <span className="text-xs font-light text-gray-500">Institute of Science • Perinthalmanna</span>
           </div>
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => {

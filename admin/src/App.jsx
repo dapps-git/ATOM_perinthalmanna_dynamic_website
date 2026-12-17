@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard';
 import BlogManager from './pages/BlogManager';
 import NewsManager from './pages/NewsManager';
 import ResultsManager from './pages/ResultsManager';
+import GalleryManager from './pages/GalleryManager';
 import {
   getAuthToken,
   getStoredAdmin,
@@ -14,6 +15,7 @@ import {
   fetchBlogs,
   fetchNews,
   fetchResults,
+  fetchGallery,
 } from './services/api';
 
 export default function App() {
@@ -22,6 +24,7 @@ export default function App() {
   const [blogs, setBlogs] = useState([]);
   const [news, setNews] = useState([]);
   const [results, setResults] = useState([]);
+  const [gallery, setGallery] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -38,14 +41,16 @@ export default function App() {
   // Fetch blogs, news & results
   const loadData = async () => {
     try {
-      const [blogsRes, newsRes, resultsRes] = await Promise.all([
+      const [blogsRes, newsRes, resultsRes, galleryRes] = await Promise.all([
         fetchBlogs().catch(() => ({ blogs: [] })),
         fetchNews().catch(() => ({ news: [] })),
         fetchResults().catch(() => ({ results: [] })),
+        fetchGallery().catch(() => ({ photos: [] })),
       ]);
       if (blogsRes?.blogs) setBlogs(blogsRes.blogs);
       if (newsRes?.news) setNews(newsRes.news);
       if (resultsRes?.results) setResults(resultsRes.results);
+      if (galleryRes?.photos) setGallery(galleryRes.photos);
     } catch (err) {
       console.error('Failed to load data:', err);
     }
@@ -103,6 +108,7 @@ export default function App() {
           blogCount={blogs.length}
           newsCount={news.length}
           resultCount={results.length}
+          galleryCount={gallery.length}
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
         />
@@ -113,6 +119,7 @@ export default function App() {
               blogs={blogs}
               news={news}
               results={results}
+              gallery={gallery}
               onNavigate={(tab) => {
                 setActiveTab(tab);
                 setIsSidebarOpen(false);
@@ -129,11 +136,19 @@ export default function App() {
                 setActiveTab('results');
                 setIsSidebarOpen(false);
               }}
+              onOpenCreateGallery={() => {
+                setActiveTab('gallery');
+                setIsSidebarOpen(false);
+              }}
             />
           )}
 
           {activeTab === 'results' && (
             <ResultsManager results={results} onRefresh={loadData} />
+          )}
+
+          {activeTab === 'gallery' && (
+            <GalleryManager gallery={gallery} onRefresh={loadData} />
           )}
 
           {activeTab === 'blogs' && (

@@ -12,12 +12,27 @@ const { cloudinary, isCloudinaryConfigured } = require('../config/cloudinary');
  * @param {string} folder - Target folder (e.g. 'atom_blogs', 'atom_news')
  * @returns {Promise<{url: string, public_id: string, format: string, width: number, height: number}>}
  */
-const processAndUploadImage = async (fileBuffer, originalName = 'image', folder = 'atom_institute') => {
+const processAndUploadImage = async (
+  fileBuffer,
+  originalName = 'image',
+  folder = 'atom_institute',
+  options = {}
+) => {
   try {
     // 1. Convert image to WebP with optimal compression & metadata stripping
-    const webpBuffer = await sharp(fileBuffer)
-      .rotate() // auto-orient based on EXIF
-      .webp({ quality: 82, effort: 4 })
+    let pipeline = sharp(fileBuffer).rotate(); // auto-orient based on EXIF
+
+    if (options.maxDimension) {
+      pipeline = pipeline.resize({
+        width: options.maxDimension,
+        height: options.maxDimension,
+        fit: 'inside',
+        withoutEnlargement: true,
+      });
+    }
+
+    const webpBuffer = await pipeline
+      .webp({ quality: options.quality || 82, effort: 4 })
       .toBuffer();
 
     const metadata = await sharp(webpBuffer).metadata();

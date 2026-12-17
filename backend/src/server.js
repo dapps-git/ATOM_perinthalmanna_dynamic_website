@@ -11,6 +11,7 @@ const blogRoutes = require('./routes/blogRoutes');
 const newsRoutes = require('./routes/newsRoutes');
 const enquiryRoutes = require('./routes/enquiryRoutes');
 const resultRoutes = require('./routes/resultRoutes');
+const galleryRoutes = require('./routes/galleryRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -50,6 +51,7 @@ apiRouter.use('/blogs', blogRoutes);
 apiRouter.use('/news', newsRoutes);
 apiRouter.use('/enquiries', enquiryRoutes);
 apiRouter.use('/results', resultRoutes);
+apiRouter.use('/gallery', galleryRoutes);
 
 // Health check endpoint
 const healthCheckHandler = (req, res) => {

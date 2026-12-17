@@ -26,8 +26,11 @@ let newsList = [];
 
 let results = [];
 
+let gallery = [];
+
 module.exports = {
   blogs,
   newsList,
   results,
+  gallery,
 };

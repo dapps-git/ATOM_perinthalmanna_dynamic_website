@@ -17,9 +17,9 @@ export default function Hero() {
   const exams = [
     { name: 'NEET', icon: Stethoscope },
     { name: 'JEE', icon: Atom },
-    { name: 'CUET', icon: GraduationCap },
-    { name: 'CUSAT', icon: Cog },
     { name: 'KEAM', icon: Layers },
+    { name: 'NEST', icon: Cog },
+    { name: 'CUET', icon: GraduationCap },
     { name: 'IISER', icon: FlaskConical },
   ];
 
@@ -47,7 +47,7 @@ export default function Hero() {
 
             {/* Subtext */}
             <p className="text-[11px] sm:text-xs text-blue-100/90 font-light leading-snug">
-              NEET, JEE, CUET, CUSAT, KEAM &amp; IISER Coaching with Integrated Science.
+              Coaching for NEET / JEE / KEAM / NEST / CUET / IISER Entrance coaching
             </p>
 
             {/* Red Pill Button */}
@@ -56,7 +56,7 @@ export default function Hero() {
                 href="/contact"
                 className="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-medium text-xs transition-all shadow-md shadow-red-600/30 cursor-pointer"
               >
-                <span>Enquire Now</span>
+                <span>Registration</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -121,7 +121,7 @@ export default function Hero() {
 
               {/* Subtext - Lightweight font */}
               <p className="text-sm sm:text-base text-gray-500 font-light leading-relaxed max-w-lg">
-                Get the best chance to crack NEET, JEE, CUET, CUSAT, KEAM &amp; IISER with Integrated Science and our expert faculty, comprehensive study materials.
+                Coaching for NEET / JEE / KEAM / NEST / CUET / IISER Entrance coaching
               </p>
 
               {/* CTA Buttons */}
@@ -130,7 +130,7 @@ export default function Hero() {
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-medium text-sm transition-all shadow-sm hover:shadow group cursor-pointer"
                 >
-                  <span>Enquire Now</span>
+                  <span>Registration</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
 

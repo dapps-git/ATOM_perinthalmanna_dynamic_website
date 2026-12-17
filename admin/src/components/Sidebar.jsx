@@ -4,6 +4,7 @@ import {
   FileText,
   Newspaper,
   Award,
+  Images,
   X,
 } from 'lucide-react';
 
@@ -13,6 +14,7 @@ export default function Sidebar({
   blogCount = 0,
   newsCount = 0,
   resultCount = 0,
+  galleryCount = 0,
   isOpen = false,
   onClose,
 }) {
@@ -28,6 +30,12 @@ export default function Sidebar({
       label: 'Student Results',
       icon: Award,
       badge: resultCount > 0 ? resultCount : null,
+    },
+    {
+      id: 'gallery',
+      label: 'Photo Gallery',
+      icon: Images,
+      badge: galleryCount > 0 ? galleryCount : null,
     },
     {
       id: 'blogs',

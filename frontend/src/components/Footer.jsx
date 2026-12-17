@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="bg-red-50/80 border-t border-red-100 pt-12 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-          
+
           {/* Col 1: Brand */}
           <div className="space-y-4 md:col-span-1">
             <div className="flex items-center gap-3">
@@ -19,7 +19,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-xs text-gray-600 font-light leading-relaxed">
-              Inspiration of Science. Premier entrance coaching academy for NEET, JEE, CUET &amp; KEAM in Perinthalmanna, Kerala.
+              Institute of Science. Premier entrance coaching academy for NEET, JEE, CUET &amp; KEAM in Perinthalmanna, Kerala.
             </p>
           </div>
 
@@ -33,6 +33,7 @@ export default function Footer() {
               <li><Link href="/about" className="hover:text-red-600 transition">About Academy</Link></li>
               <li><Link href="/courses" className="hover:text-red-600 transition">Our Courses</Link></li>
               <li><Link href="/results" className="hover:text-red-600 transition">Our Results</Link></li>
+              <li><Link href="/gallery" className="hover:text-red-600 transition">Photo Gallery</Link></li>
               <li><Link href="/blogs" className="hover:text-red-600 transition">Academic Blogs</Link></li>
               <li><Link href="/news" className="hover:text-red-600 transition">News &amp; Notices</Link></li>
             </ul>
@@ -89,7 +90,7 @@ export default function Footer() {
 
         <div className="pt-6 border-t border-red-200/60 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-light gap-3">
           <p>© {new Date().getFullYear()} Atom Institute Perinthalmanna. All rights reserved.</p>
-          <p>Inspiration of Science • Academic Excellence</p>
+          <p>Institute of Science • Academic Excellence</p>
         </div>
       </div>
     </footer>
